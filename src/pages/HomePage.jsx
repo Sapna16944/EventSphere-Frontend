@@ -1,30 +1,37 @@
 //import React from "react";
-
+import axios from "axios";
 import { Button } from "@/components/ui/button";
-
-import {
-  ArrowBigRight,
-  ArrowRight,
-  Briefcase,
-  ChevronRight,
-  Compass,
-  Cpu,
-  Flame,
-  GraduationCap,
-  MapPin,
-  Music,
-  Palette,
-  Sparkles,
-  Tag,
-  Trophy,
-} from "lucide-react";
+import FeaturedCarousel from "@/components/FeaturedCarousel";
+import { Compass, Flame, ChevronRight, Sparkles } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 
-function HomePage() {
+export default function HomePage() {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [featuredEvents, setFeaturedEvents]=useState([]);
+
+  useEffect(()=>{
+    
+    async function getFeaturedEvents(){
+      setIsLoading(true);
+      
+      try{
+        let {data:{data}}=await axios.get("https://eventsphere-server-mfdb.onrender.com/api/events/featured");
+        console.log(data);
+        setFeaturedEvents(data);
+      }catch(error){
+
+      }finally{
+        setIsLoading(false);
+      }
+    }
+    getFeaturedEvents()
+  }, [])
+
   return (
     <div className="space-y-16 pb-20">
-      <div className="relative pt-12 pb-6 sm:pt-16 sm:pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-12 pb-6 sm:pt-16 sm:pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 pb-10 border-b border-[#EBE8DF]">
           <div className="max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100/70 text-[#C2410C] border border-orange-200">
@@ -63,9 +70,42 @@ function HomePage() {
             </Link>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between pb-4">
+          <div className="flex items-center gap-2">
+            <Flame className="w-5 h-5 text-[#E65100]" />
+            <h2 className="text-xl font-bold text-stone-900 tracking-tight">
+              Curated Spotlight
+            </h2>
+          </div>
+          <Link
+            to="/explore"
+            className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
+          >
+            Browse all <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {isLoading ? (
+          <div className="aspect-21/9 rounded-3xl bg-[#EBE8DF]/50 animate-pulse"></div>
+        ) : (
+          <FeaturedCarousel featuredEvents={featuredEvents} />
+        )}
+      </section>
+
+      {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div>
+          <h2 className="text-xl font-bold text-stone-900 tracking-tight">
+            Browse by Discipline
+          </h2>
+          <p className="text-xs text-stone-500">
+            Curated tracks dynamically fetched from our active community
+            listings
+          </p>
+        </div>
+      </section> */}
     </div>
   );
 }
-
-export default HomePage;
