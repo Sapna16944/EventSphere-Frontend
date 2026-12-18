@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { Link } from "react-router";
 import {
   Sparkles,
@@ -25,7 +25,7 @@ function Navbar() {
             <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-[#E65100] to-[#FF8A65] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform duration-200">
               <Sparkles className="w-5 h-5" />
             </div>
-            
+
             <div className="flex flex-col">
               <span className="font-bold text-lg tracking-tight text-[#111] leading-tight">
                 EventSphere
