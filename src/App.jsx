@@ -1,15 +1,24 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, useLocation } from "react-router";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import NotFound from "./pages/NotFound";
 import HomePage from "./pages/HomePage";
-import { User } from "lucide-react";
+
+import { useEffect } from "react";
+
+function ScrollToTop() {
+  const { pathName } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathName]);
+}
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-stone-900 selection:bg-red-300 selection:text-[#E65100]">
       <Navbar />
-      
+      <ScrollToTop />
+
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
