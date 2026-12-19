@@ -3,8 +3,10 @@ import Footer from "./components/common/Footer";
 import Navbar from "./components/common/Navbar";
 import NotFound from "./pages/NotFound";
 import HomePage from "./pages/HomePage";
+import EventDetailsPage from "./pages/EventDetailsPage";
 
 import { useEffect } from "react";
+import { Toaster } from "sonner";
 
 function ScrollToTop() {
   const { pathName } = useLocation();
@@ -22,10 +24,23 @@ function App() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/events/:slug" element={<EventDetailsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
       <Footer />
+      <Toaster
+        position="top-right"
+        richColors
+        toastOptions={{
+          style: {
+            borderRadius: "1rem",
+            border: "1px solid #EBE8DF",
+            fontFamily: '"Plus Jakarta Sans", sans-serif',
+            fontSize: "13px",
+          },
+        }}
+      />
     </div>
   );
 }
