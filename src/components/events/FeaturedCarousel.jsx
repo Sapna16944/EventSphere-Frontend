@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
+import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { Link } from "react-router";
-import {formatPrice, formatEventDate} from "@/lib/utils";
+import { formatPrice, formatEventDate } from "@/lib/utils";
 import {
   Sparkles,
   Calendar,
@@ -14,11 +14,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-
 function FeaturedCarousel({ featuredEvents }) {
   //const [isLoading, setIsLoading] = useState(false);
 
-  const [selectedIndex, setSelectedIndex]=useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
     Autoplay({
@@ -38,10 +37,9 @@ function FeaturedCarousel({ featuredEvents }) {
     emblaApi.plugins().autoplay?.reset();
   };
 
-  const scrollTo=(index)=>{
+  const scrollTo = (index) => {
     emblaApi.scrollTo(index);
-  }
-
+  };
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -115,7 +113,6 @@ function FeaturedCarousel({ featuredEvents }) {
                       <span className="flex items-center gap-1.5 text-orange-300 font-semibold">
                         <Calendar className="w-4 h-4" />
                         {formatEventDate(event.startDate)}
-                        
                       </span>
                       <span className="flex items-center gap-1.5 text-stone-300">
                         <MapPin className="w-4 h-4 text-stone-400" />
@@ -123,7 +120,6 @@ function FeaturedCarousel({ featuredEvents }) {
                       </span>
                       <span className="flex items-center gap-1.5 font-bold text-white bg-white/10 px-2.5 py-1 rounded-lg border border-white/10">
                         {formatPrice(event.price, event.currency)}
-                        
                       </span>
                     </div>
 
@@ -176,14 +172,13 @@ function FeaturedCarousel({ featuredEvents }) {
         {featuredEvents.map((_, index) => {
           return (
             <button
-            onClick={() => scrollTo(index)}
+              onClick={() => scrollTo(index)}
               key={index}
-              className={`transition-all rounded-full ${index===selectedIndex ? "w-6 h-2 bg-[#E65100]" : "w-2 h-2 bg-white/80"}`}
+              className={`transition-all rounded-full ${index === selectedIndex ? "w-6 h-2 bg-[#E65100]" : "w-2 h-2 bg-white/80"}`}
             />
           );
         })}
       </div>
-
     </div>
   );
 }
