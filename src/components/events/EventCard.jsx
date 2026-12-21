@@ -1,9 +1,30 @@
 import { formatEventDate, formatPrice } from "@/lib/utils";
 import { Bookmark, Calendar } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
+import { toggleFavorite } from "@/store/slices/favoriteSlice";
 
-export default function EventCard({event}) {
-  const {city, currency,  id, format, price, startDate, slug, image, title, category:{name}}=event;
+export default function EventCard({ event }) {
+  const {
+    city,
+    currency,
+    id,
+    format,
+    price,
+    startDate,
+    slug,
+    image,
+    title,
+    category: { name },
+  } = event;
+
+  const dispatch=useDispatch()
+
+  const state=useSelector((state)=>state.favorites.name)
+  console.log(state);
+
+
+
   return (
     <Link
       to={`/events/${slug}`}
@@ -26,10 +47,14 @@ export default function EventCard({event}) {
 
             {/* Bookmark button */}
             <button
+            onClick={(e)=>{
+              e.preventDefault();
+              dispatch(toggleFavorite("sapna"))
+            }}
               type="button"
               className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-black/5 flex items-center justify-center hover:bg-white hover:scale-110 active:scale-95 transition-all text-stone-700 hover:text-stone-900 cursor-pointer text-xs"
             >
-              <Bookmark/>
+              <Bookmark />
             </button>
           </div>
         </div>
@@ -38,12 +63,10 @@ export default function EventCard({event}) {
         <div className="p-4 space-y-2">
           {/* Date & Location */}
           <div className="flex items-center gap-2 text-xs font-semibold text-[#C2410C]">
-            <Calendar className="w-4 h-4"/>
+            <Calendar className="w-4 h-4" />
             <span>{formatEventDate(startDate)}</span>
             <span className="text-stone-300 font-normal">•</span>
-            <span className="text-stone-500 font-normal truncate">
-              {city}
-            </span>
+            <span className="text-stone-500 font-normal truncate">{city}</span>
           </div>
 
           {/* Event Title */}
@@ -56,7 +79,9 @@ export default function EventCard({event}) {
       {/* Clean Bottom Meta: Format & Price */}
       <div className="px-4 pb-4 pt-3 border-t border-[#F2EFE8] flex items-center justify-between text-xs mt-1">
         <span className="capitalize text-stone-500 font-medium">{format}</span>
-        <span className="text-sm font-bold text-stone-900">{formatPrice(price, currency)}</span>
+        <span className="text-sm font-bold text-stone-900">
+          {formatPrice(price, currency)}
+        </span>
       </div>
     </Link>
   );

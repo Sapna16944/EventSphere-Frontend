@@ -235,7 +235,7 @@ export default function HomePage() {
               const color = getCategoryColor(i);
               return (
                 <Link
-                  Key={_id}
+                  key={_id}
                   to="/explore"
                   className="p-4 rounded-2xl bg-white border border-[#EBE8DF] hover:border-[#D5D0C2] hover:shadow-subtle transition-all duration-200 group flex flex-col justify-between"
                 >
