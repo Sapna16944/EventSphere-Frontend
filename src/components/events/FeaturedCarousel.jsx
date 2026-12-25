@@ -15,13 +15,14 @@ import {
 } from "lucide-react";
 
 function FeaturedCarousel({ featuredEvents }) {
+  
   //const [isLoading, setIsLoading] = useState(false);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
     Autoplay({
-      delay: 1000,
+      delay: 2000,
       stopOnInteraction: false,
       stopOnMouseEnter: true,
       rootNode: (emblaRoot) => emblaRoot.parentElement,

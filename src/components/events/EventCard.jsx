@@ -2,7 +2,7 @@ import { formatEventDate, formatPrice } from "@/lib/utils";
 import { Bookmark, Calendar } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
-import { toggleFavorite } from "@/store/slices/favoriteSlice";
+import { toggleFavorites } from "@/store/slices/favoriteSlice";
 
 export default function EventCard({ event }) {
   const {
@@ -21,7 +21,11 @@ export default function EventCard({ event }) {
   const dispatch=useDispatch()
 
   const state=useSelector((state)=>state.favorites.name)
-  console.log(state);
+  
+  function handleFavorite(e){
+    e.preventDefault();
+    dispatch(toggleFavorites(event))
+  }
 
 
 
@@ -47,10 +51,7 @@ export default function EventCard({ event }) {
 
             {/* Bookmark button */}
             <button
-            onClick={(e)=>{
-              e.preventDefault();
-              dispatch(toggleFavorite("sapna"))
-            }}
+            onClick={handleFavorite}
               type="button"
               className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-black/5 flex items-center justify-center hover:bg-white hover:scale-110 active:scale-95 transition-all text-stone-700 hover:text-stone-900 cursor-pointer text-xs"
             >

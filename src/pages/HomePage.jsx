@@ -113,11 +113,11 @@ export default function HomePage() {
       setIsLoading(true);
 
       try {
-        let {
-          data: { data },
-        } = await api.get("/api/events/featured");
+        let data = await api.get("/api/events/featured");
+
         setFeaturedEvents(data);
       } catch (error) {}
+      
 
       try {
         let data = await api.get("/api/categories ");
@@ -199,6 +199,7 @@ export default function HomePage() {
           <div className="aspect-21/9 rounded-3xl bg-[#EBE8DF]/50 animate-pulse"></div>
         ) : (
           <FeaturedCarousel featuredEvents={featuredEvents} />
+          // <FeaturedCarousel featuredEvents={trendingEvents.slice(0, 6)} />
         )}
       </section>
 

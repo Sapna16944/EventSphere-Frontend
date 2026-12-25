@@ -4,6 +4,7 @@ import Navbar from "./components/common/Navbar";
 import NotFound from "./pages/NotFound";
 import HomePage from "./pages/HomePage";
 import EventDetailsPage from "./pages/EventDetailsPage";
+import FavoritePage from "./pages/FavoritePage";
 
 import { useEffect } from "react";
 import { Toaster } from "sonner";
@@ -25,6 +26,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/events/:slug" element={<EventDetailsPage />} />
+          <Route path="/favorites" element={<FavoritePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
