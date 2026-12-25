@@ -284,7 +284,7 @@ export default function HomePage() {
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[...Array(4)].map((_, i) => (
-              <Skeleton />
+              <Skeleton key={i} />
             ))}
           </div>
         ) : (
