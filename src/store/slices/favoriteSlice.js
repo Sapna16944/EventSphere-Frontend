@@ -26,7 +26,7 @@ const favoriteSlice = createSlice({
       );
     },
 
-    removeFavorites(state) {},
+    removeFavorite(state) {},
 
     clearFavorites(state) {
       state.items = [];
@@ -35,7 +35,7 @@ const favoriteSlice = createSlice({
   },
 });
 
-export const { toggleFavorites, removeFavorites, clearFavorites } =
+export const { toggleFavorites, removeFavorite, clearFavorites } =
   favoriteSlice.actions; //update the state
 
 export default favoriteSlice.reducer; //connect with store
